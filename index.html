@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bismillah Jewels | Premium Hand Jewelry & Styling Sandbox</title>
+    <meta name="description" content="Discover Bismillah Jewels' premium collection of hand chains, palm cuffs, ring stacks, and bracelets. Design your look with our interactive virtual styling sandbox.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" id="header-logo">BISMILLAH</a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#collections" class="nav-link">Collections</a>
+                <a href="#sandbox" class="nav-link">Styling Sandbox</a>
+                <a href="#about" class="nav-link">Our Story</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cart-toggle-btn" aria-label="Open Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Adorn Your Hands With Light</h1>
+            <p class="hero-subtitle">Meticulously crafted hand chains, palm cuffs, and ring stacks designed to capture the elegance of movement.</p>
+            <div class="hero-actions">
+                <a href="#collections" class="btn btn-primary">Shop Collection</a>
+                <a href="#sandbox" class="btn btn-secondary">Virtual Try-On</a>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Features Banner -->
+    <section class="features-bar">
+        <div class="features-container">
+            <div class="feature-item">
+                <i class="fa-solid fa-gem"></i>
+                <span>Premium Materials (14k Gold & Silver)</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-truck-fast"></i>
+                <span>Free Worldwide Shipping</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Sustainably Sourced & Handcrafted</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Collections Section -->
+    <section class="collections-section" id="collections">
+        <div class="section-header">
+            <span class="section-tagline">Exquisite Design</span>
+            <h2 class="section-title">The Collections</h2>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="hand-chain">Hand Chains</button>
+                <button class="filter-tab" data-filter="ring">Rings</button>
+                <button class="filter-tab" data-filter="cuff-bracelet">Cuffs & Bracelets</button>
+            </div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+            <!-- Product 1: Hand Chain -->
+            <div class="product-card" data-category="hand-chain">
+                <div class="product-image-container">
+                    <img src="assets/hand-chain.jpg" alt="Bismillah Pearl Hand Chain" class="product-image">
+                    <button class="quick-add-btn" data-id="1" data-name="Bismillah Pearl Hand Chain" data-price="189" data-image="assets/hand-chain.jpg">
+                        <i class="fa-solid fa-plus"></i> Add to Bag
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Bismillah Pearl Hand Chain</h3>
+                    <p class="product-desc">14k gold chain extending to middle finger, accented with delicate freshwater pearls.</p>
+                    <span class="product-price">$189.00</span>
+                </div>
+            </div>
+
+            <!-- Product 2: Ring Stack -->
+            <div class="product-card" data-category="ring">
+                <div class="product-image-container">
+                    <img src="assets/ring-stack.jpg" alt="Opal & Gold Ring Stack" class="product-image">
+                    <button class="quick-add-btn" data-id="2" data-name="Opal & Gold Ring Stack" data-price="245" data-image="assets/ring-stack.jpg">
+                        <i class="fa-solid fa-plus"></i> Add to Bag
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Opal & Gold Ring Stack</h3>
+                    <p class="product-desc">Set of three minimal gold bands accented with brilliant Australian opals.</p>
+                    <span class="product-price">$245.00</span>
+                </div>
+            </div>
+
+            <!-- Product 3: Palm Cuff -->
+            <div class="product-card" data-category="cuff-bracelet">
+                <div class="product-image-container">
+                    <img src="assets/palm-cuff.jpg" alt="Minimalist Silver Palm Cuff" class="product-image">
+                    <button class="quick-add-btn" data-id="3" data-name="Minimalist Silver Palm Cuff" data-price="135" data-image="assets/palm-cuff.jpg">
+                        <i class="fa-solid fa-plus"></i> Add to Bag
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Minimalist Silver Palm Cuff</h3>
+                    <p class="product-desc">Sleek sterling silver cuff wrapping around the palm, engineered for comfort.</p>
+                    <span class="product-price">$135.00</span>
+                </div>
+            </div>
+
+            <!-- Product 4: Bracelet -->
+            <div class="product-card" data-category="cuff-bracelet">
+                <div class="product-image-container">
+                    <img src="assets/bracelet.jpg" alt="Dainty Diamond Bracelet" class="product-image">
+                    <button class="quick-add-btn" data-id="4" data-name="Dainty Diamond Bracelet" data-price="159" data-image="assets/bracelet.jpg">
+                        <i class="fa-solid fa-plus"></i> Add to Bag
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Dainty Diamond Bracelet</h3>
+                    <p class="product-desc">Delicate gold chain featuring three brilliant cut ethical diamond accents.</p>
+                    <span class="product-price">$159.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Styling Sandbox -->
+    <section class="sandbox-section" id="sandbox">
+        <div class="sandbox-container">
+            <div class="sandbox-info">
+                <span class="section-tagline">Styling Studio</span>
+                <h2 class="section-title">The Styling Sandbox</h2>
+                <p class="section-desc">Design your own signature combination. Toggle different premium hand jewelry pieces on our hand model to see how they layer together in real-time.</p>
+                
+                <div class="styling-controls">
+                    <!-- Control 1 -->
+                    <div class="control-item">
+                        <label class="switch-container">
+                            <input type="checkbox" id="toggle-hand-chain" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                        <div class="control-label">
+                            <h4>Bismillah Pearl Hand Chain</h4>
+                            <p>$189.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Control 2 -->
+                    <div class="control-item">
+                        <label class="switch-container">
+                            <input type="checkbox" id="toggle-ring-stack" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                        <div class="control-label">
+                            <h4>Opal & Gold Ring Stack</h4>
+                            <p>$245.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Control 3 -->
+                    <div class="control-item">
+                        <label class="switch-container">
+                            <input type="checkbox" id="toggle-palm-cuff">
+                            <span class="switch-slider"></span>
+                        </label>
+                        <div class="control-label">
+                            <h4>Minimalist Silver Palm Cuff</h4>
+                            <p>$135.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Control 4 -->
+                    <div class="control-item">
+                        <label class="switch-container">
+                            <input type="checkbox" id="toggle-bracelet">
+                            <span class="switch-slider"></span>
+                        </label>
+                        <div class="control-label">
+                            <h4>Dainty Diamond Bracelet</h4>
+                            <p>$159.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sandbox-actions">
+                    <button class="btn btn-primary" id="add-combo-btn">Add Selected Stack to Bag</button>
+                    <button class="btn btn-secondary" id="clear-stack-btn">Reset Styling</button>
+                </div>
+            </div>
+
+            <!-- Stylized Interactive Model Canvas -->
+            <div class="sandbox-canvas-container">
+                <div class="sandbox-canvas">
+                    <!-- SVG stylized hand outline with absolute layered jewelry SVG elements -->
+                    <svg class="hand-vector" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background abstract glows -->
+                        <circle cx="200" cy="250" r="120" fill="url(#goldGlow)" opacity="0.15" />
+                        
+                        <!-- Hand Shape Outline and Fill -->
+                        <path class="hand-shape" d="M120,480 C110,420 90,340 100,280 C105,250 115,220 120,180 C122,170 120,150 125,120 C127,100 135,90 140,95 C145,100 143,125 145,140 C147,150 148,160 150,175 C151,165 152,110 157,70 C159,50 168,45 173,50 C178,55 174,80 173,110 C172,130 173,150 175,170 C177,155 179,90 186,55 C189,40 198,35 203,40 C208,45 204,75 202,115 C200,135 201,155 203,170 C205,155 208,95 215,65 C218,50 226,48 230,55 C234,60 230,90 228,125 C226,145 225,165 228,185 C233,188 236,190 240,200 C246,210 250,225 258,255 C265,280 270,305 272,320 C278,355 285,410 280,480 Z" />
+                        
+                        <!-- JEWELRY LAYERS -->
+                        
+                        <!-- 1. Aura Pearl Hand Chain Overlay -->
+                        <g id="layer-hand-chain" class="jewelry-layer fade-in">
+                            <!-- Ring part on middle finger -->
+                            <ellipse cx="201" cy="95" rx="9" ry="3" class="gold-wire" />
+                            <circle cx="201" cy="92" r="3.5" class="gold-bead" />
+                            <!-- Main chain running down back of hand -->
+                            <path d="M201,95 Q205,130 200,185 T195,280 T202,340" class="gold-chain-line" />
+                            <!-- Cross-chains connection -->
+                            <path d="M125,230 Q170,260 200,270" class="gold-chain-line" />
+                            <path d="M265,275 Q230,285 200,270" class="gold-chain-line" />
+                            <!-- Pearls along the chain -->
+                            <circle cx="201" cy="130" r="4" class="pearl" />
+                            <circle cx="200" cy="180" r="4.5" class="pearl" />
+                            <circle cx="197" cy="235" r="4" class="pearl" />
+                            <circle cx="199" cy="285" r="4.5" class="pearl" />
+                            <circle cx="201" cy="325" r="4" class="pearl" />
+                            <!-- Wrist Connection -->
+                            <path d="M110,340 Q190,370 272,340" class="gold-chain-line" />
+                            <circle cx="191" cy="355" r="5" class="pearl" />
+                        </g>
+
+                        <!-- 2. Opal & Gold Ring Stack Overlay -->
+                        <g id="layer-ring-stack" class="jewelry-layer fade-in">
+                            <!-- Ring 1 (Lower) -->
+                            <ellipse cx="174" cy="140" rx="9" ry="3.5" class="gold-wire-thick" />
+                            <circle cx="174" cy="137" r="4" class="opal" />
+                            <!-- Ring 2 (Middle) -->
+                            <ellipse cx="173.5" cy="132" rx="8.5" ry="3" class="gold-wire-thick" />
+                            <!-- Ring 3 (Upper) -->
+                            <ellipse cx="173" cy="124" rx="8" ry="3" class="gold-wire-thick" />
+                            <circle cx="173" cy="121" r="3" class="opal-small" />
+                        </g>
+
+                        <!-- 3. Minimalist Silver Palm Cuff Overlay -->
+                        <g id="layer-palm-cuff" class="jewelry-layer fade-in">
+                            <!-- Curved metal band gripping palm/side of hand -->
+                            <path d="M102,285 C140,295 220,295 264,280" class="silver-cuff-line" />
+                            <path d="M101,280 C140,290 220,290 265,275" class="silver-cuff-line-glow" />
+                            <!-- Ends caps -->
+                            <circle cx="102" cy="282.5" r="4.5" class="silver-cap" />
+                            <circle cx="264.5" cy="277.5" r="4.5" class="silver-cap" />
+                        </g>
+
+                        <!-- 4. Dainty Diamond Bracelet Overlay -->
+                        <g id="layer-bracelet" class="jewelry-layer fade-in">
+                            <!-- Loose drape around wrist -->
+                            <path d="M108,355 Q190,410 274,355" class="gold-chain-line" />
+                            <!-- Diamond studs hanging -->
+                            <polygon points="190,383 194,387 190,391 186,387" class="diamond" />
+                            <polygon points="150,378 153.5,381.5 150,385 146.5,381.5" class="diamond-small" />
+                            <polygon points="230,378 233.5,381.5 230,385 226.5,381.5" class="diamond-small" />
+                        </g>
+
+                        <!-- Gradients definition -->
+                        <defs>
+                            <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#D4AF37" />
+                                <stop offset="100%" stop-color="#121212" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                    <!-- Overlay loading indicators / active styles -->
+                    <div class="active-badge-container" id="active-badge-container">
+                        <!-- Badges dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section / Story -->
+    <section class="about-section" id="about">
+        <div class="about-container">
+            <div class="about-image-container">
+                <div class="about-image-glow"></div>
+                <img src="assets/hero.jpg" alt="Jewelry Crafting" class="about-image">
+            </div>
+            <div class="about-content">
+                <span class="section-tagline">Our Heritage</span>
+                <h2 class="section-title">Sculpted for the Hand</h2>
+                <p>At BISMILLAH JEWELS, we believe that the hands are the most expressive canvas. While traditional jewelry focuses on the neck and wrist, our pieces celebrate the fluid lines of the fingers, palm, and back of the hand.</p>
+                <p>Each design is carefully hand-sculpted in our studio using ethical 14k gold, sterling silver, and responsibly sourced gems. We design for comfort, durability, and a lightweight feel that moves naturally with you.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Recycled Metals</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">Hand</span>
+                        <span class="stat-label">Finished in Studio</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-card">
+                <div class="contact-info-panel">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions about sizing, customization, or private appointments? Write to us.</p>
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>concierge@bismillahjewels.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Atelier Bismillah, Manhattan, NY</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Form configured for easy static hosting handlers -->
+                <form class="contact-form" id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" name="email" required placeholder="Your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="5" required placeholder="Tell us what you're looking for..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Slide-out Drawer -->
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+        <div class="cart-drawer-header">
+            <h3>Your Bag</h3>
+            <button class="cart-close-btn" id="cart-close-btn" aria-label="Close Shopping Cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        
+        <!-- Cart Items List (Dynamic) -->
+        <div class="cart-items-container" id="cart-items-container">
+            <!-- Empty state shown by default -->
+            <div class="cart-empty-state" id="cart-empty-state">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <p>Your bag is currently empty.</p>
+                <a href="#collections" class="btn btn-secondary" id="cart-start-shopping">Start Shopping</a>
+            </div>
+            <div class="cart-items-list" id="cart-items-list">
+                <!-- Dynamically populated products will appear here -->
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer" id="cart-drawer-footer" style="display: none;">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span class="cart-subtotal-price" id="cart-subtotal">$0.00</span>
+            </div>
+            <p class="cart-shipping-note"><i class="fa-solid fa-truck"></i> You qualify for Free Worldwide Shipping</p>
+            <button class="btn btn-primary btn-block" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Simulated Checkout Success Modal -->
+    <div class="modal-overlay" id="success-modal-overlay"></div>
+    <div class="success-modal" id="success-modal" role="dialog" aria-modal="true">
+        <div class="success-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2>Order Received</h2>
+        <p>Thank you for shopping with BISMILLAH JEWELS. A confirmation email and shipping details will be sent shortly.</p>
+        <p class="order-number">Order Ref: <strong>#BJ-894721</strong></p>
+        <button class="btn btn-primary" id="close-success-btn">Continue Exploring</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">BISMILLAH</a>
+                <p>Elevating the art of hand adornment. Sustainably sourced, crafted by hand, designed for expression.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="#collections">Collections</a>
+                <a href="#sandbox">Styling Sandbox</a>
+                <a href="#about">Our Story</a>
+            </div>
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bismillah Jewels. All rights reserved. Designed for elegance.</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="index.js"></script>
+</body>
+</html>
