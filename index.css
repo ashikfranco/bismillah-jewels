@@ -1468,3 +1468,304 @@ input:checked + .switch-slider:before {
         padding: 4rem 1.5rem 2rem;
     }
 }
+
+/* ==========================================================================
+   Admin Portal Dashboard and Control Panels
+   ========================================================================== */
+
+/* Admin Body Offset & Header Alignment */
+body.admin-mode {
+    margin-top: 40px;
+}
+
+body.admin-mode .header {
+    top: 40px;
+}
+
+/* Admin Top Session Banner */
+.admin-top-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: #111111;
+    border-bottom: 1px solid var(--accent-gold-dim);
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    z-index: 2002;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    animation: fadeIn 0.4s ease;
+}
+
+.admin-banner-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.admin-banner-actions button {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--accent-gold-dim);
+    background: transparent;
+    color: var(--text-primary);
+    transition: var(--transition-fast);
+}
+
+.admin-banner-actions button:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+/* Admin Card Overlays on Main Product Grid */
+.admin-card-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: none;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+body.admin-mode .admin-card-actions {
+    display: flex;
+}
+
+.admin-card-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(10, 10, 10, 0.85);
+    border: 1px solid var(--accent-gold-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    backdrop-filter: blur(5px);
+    transition: var(--transition-fast);
+}
+
+.admin-card-btn:hover {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    transform: scale(1.1);
+}
+
+.admin-card-btn.delete:hover {
+    color: #ff4d4d;
+    border-color: #ff4d4d;
+}
+
+/* Admin Portal Forms and Dashboard Modals */
+.admin-login-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    width: 90%;
+    max-width: 400px;
+    background: var(--bg-glass-heavy);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--accent-gold-dim);
+    padding: 3rem 2rem 2.5rem;
+    z-index: 3001;
+    box-shadow: var(--shadow-gold);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.admin-login-modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+}
+
+/* Dashboard Panel Modal */
+.admin-dashboard-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    width: 95%;
+    max-width: 1000px;
+    height: 85vh;
+    background: var(--bg-glass-heavy);
+    backdrop-filter: blur(30px);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    z-index: 3001;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.admin-dashboard-modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+}
+
+.admin-dashboard-header {
+    padding: 1.5rem 2.5rem;
+    border-bottom: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-title-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-title-area h2 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.admin-badge {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--accent-gold);
+    color: var(--accent-gold);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+}
+
+.admin-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.admin-dashboard-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 2.5rem;
+}
+
+/* Edit Form Panel styles */
+.admin-edit-panel {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-glass);
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    animation: fadeIn 0.4s ease;
+}
+
+.admin-edit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 0.75rem;
+}
+
+.admin-edit-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--accent-gold);
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* Inventory List Table styling */
+.admin-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+.admin-table th, .admin-table td {
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.admin-table th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--accent-gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.admin-table-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border: 1px solid var(--border-glass);
+}
+
+.admin-actions-cell {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.admin-actions-cell button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid var(--border-glass);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: var(--transition-fast);
+}
+
+.admin-actions-cell .edit-btn:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+.admin-actions-cell .delete-btn:hover {
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+}
+
+.admin-login-span a {
+    color: var(--accent-gold-dim);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+}
+
+.admin-login-span a:hover {
+    color: var(--accent-gold);
+}
+

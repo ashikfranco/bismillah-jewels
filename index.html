@@ -415,6 +415,7 @@
                 <a href="#collections">Collections</a>
                 <a href="#sandbox">Styling Sandbox</a>
                 <a href="#about">Our Story</a>
+                <a href="#" id="admin-portal-link"><i class="fa-solid fa-lock"></i> Admin Portal</a>
             </div>
             <div class="footer-social">
                 <h4>Follow Us</h4>
@@ -426,9 +427,119 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Bismillah Jewels. All rights reserved. Designed for elegance.</p>
+            <p>&copy; 2026 Bismillah Jewels. All rights reserved. Designed for elegance. | <span class="admin-login-span" id="admin-login-span"><a href="#" id="admin-login-trigger">Admin Login</a></span></p>
         </div>
     </footer>
+
+    <!-- Admin Top Banner -->
+    <div class="admin-top-banner" id="admin-top-banner" style="display: none;">
+        <span><i class="fa-solid fa-user-shield"></i> Admin Session Active</span>
+        <div class="admin-banner-actions">
+            <button id="admin-banner-dashboard-btn"><i class="fa-solid fa-bars-progress"></i> Manage Inventory</button>
+            <button id="admin-banner-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Exit Admin Mode</button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="admin-login-overlay"></div>
+    <div class="admin-login-modal" id="admin-login-modal" role="dialog" aria-modal="true">
+        <button class="cart-close-btn" id="admin-login-close" style="position: absolute; top: 1.5rem; right: 1.5rem;"><i class="fa-solid fa-xmark"></i></button>
+        <div class="admin-modal-header" style="text-align: center; margin-bottom: 2rem;">
+            <i class="fa-solid fa-user-shield" style="font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 1rem;"></i>
+            <h3>Admin Portal</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Access inventory management dashboard</p>
+        </div>
+        <form id="admin-login-form">
+            <div class="form-group">
+                <label for="admin-passcode">Enter Passcode</label>
+                <input type="password" id="admin-passcode" placeholder="Enter passcode (Bismillah123)" required style="border: 1px solid var(--border-glass); border-radius: 0; padding: 0.9rem; background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem; width: 100%;">
+                <span class="error-msg" id="login-error-msg" style="color: #ff4d4d; font-size: 0.75rem; margin-top: 0.5rem; display: none;">Incorrect passcode. Please try again.</span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Unlock Dashboard</button>
+        </form>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div class="modal-overlay" id="admin-dashboard-overlay"></div>
+    <div class="admin-dashboard-modal" id="admin-dashboard-modal" role="dialog" aria-modal="true">
+        <div class="admin-dashboard-header">
+            <div class="admin-title-area">
+                <h2>Inventory Management</h2>
+                <span class="admin-badge"><i class="fa-solid fa-user-shield"></i> Admin Mode</span>
+            </div>
+            <div class="admin-header-actions">
+                <button class="btn btn-primary" id="admin-add-product-btn" style="padding: 0.5rem 1.25rem; font-size: 0.75rem;"><i class="fa-solid fa-plus"></i> Add New Item</button>
+                <button class="cart-close-btn" id="admin-dashboard-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <div class="admin-dashboard-content">
+            <!-- Add/Edit Product Panel (Form inside modal, hidden until requested) -->
+            <div class="admin-edit-panel" id="admin-edit-panel" style="display: none;">
+                <div class="admin-edit-header">
+                    <h3 id="admin-panel-title">Add New Product</h3>
+                    <button id="admin-cancel-edit-btn" class="text-btn" style="color: var(--text-secondary); font-size: 0.8rem; border-bottom: 1px solid var(--text-secondary);">Cancel</button>
+                </div>
+                <form id="admin-product-form">
+                    <input type="hidden" id="edit-product-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prod-name">Product Name</label>
+                            <input type="text" id="prod-name" required placeholder="e.g. Amber Palm Cuff">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-price">Price ($)</label>
+                            <input type="number" id="prod-price" required min="1" step="any" placeholder="e.g. 150">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prod-category">Category</label>
+                            <select id="prod-category" required style="width: 100%; padding: 0.9rem; background: var(--bg-secondary); border: 1px solid var(--border-glass); color: var(--text-primary); font-size: 0.85rem;">
+                                <option value="hand-chain">Hand Chain</option>
+                                <option value="ring">Ring</option>
+                                <option value="cuff-bracelet">Cuff or Bracelet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-image">Product Image Asset</label>
+                            <select id="prod-image" required style="width: 100%; padding: 0.9rem; background: var(--bg-secondary); border: 1px solid var(--border-glass); color: var(--text-primary); font-size: 0.85rem;">
+                                <option value="assets/hand-chain.jpg">Gold Pearl Hand Chain (Preset)</option>
+                                <option value="assets/ring-stack.jpg">Opal Gold Ring Stack (Preset)</option>
+                                <option value="assets/palm-cuff.jpg">Silver Palm Cuff (Preset)</option>
+                                <option value="assets/bracelet.jpg">Diamond Gold Bracelet (Preset)</option>
+                                <option value="assets/hero.jpg">Hero Banner Jewelry (Preset)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-desc">Product Description</label>
+                        <textarea id="prod-desc" required rows="3" placeholder="Describe the materials, sizing, and design..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="admin-submit-product-btn">Save Product</button>
+                </form>
+            </div>
+
+            <!-- Product List Table -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-products-list">
+                        <!-- Dynamically populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
     <!-- Main JavaScript -->
     <script src="index.js"></script>
